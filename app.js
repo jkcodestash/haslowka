@@ -47,7 +47,7 @@
     }
   ];
   const REASONS = { ok: "cofnięte", miss: "pudło", pass: "pas", foul: "błąd", time: "koniec czasu" };
-  const ENDS = { time: "Koniec czasu", foul: "Błąd, koniec tury", empty: "Nie ma więcej kart" };
+  const ENDS = { time: "Koniec czasu", empty: "Nie ma więcej kart" };
 
   /* ---------- pamięć ---------- */
 

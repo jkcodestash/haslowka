@@ -73,13 +73,16 @@ test("runda 2: pas i pudło odkładają kartę do końca tury, potem wraca do pu
   assert.equal(s.last.points, 1);
 });
 
-test("błąd: bez punktu, karta wraca, tura się kończy", () => {
+test("błąd: bez punktu, gramy dalej, karta wraca do puli dopiero po turze", () => {
   const s = game();
   begin(s);
   G.answer(s, "ok");
   const bad = G.current(s);
   G.answer(s, "foul");
-  assert.equal(s.phase, "summary");
+  assert.equal(s.phase, "playing");
+  assert.notEqual(G.current(s), bad);
+  assert.ok(!s.deck.includes(bad));
+  G.timeUp(s);
   G.confirmTurn(s);
   assert.equal(s.teams[0].scores[0], 1);
   assert.ok(s.deck.includes(bad));

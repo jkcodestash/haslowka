@@ -143,8 +143,7 @@
   function answer(s, result) {
     if (s.phase !== "playing" || !ALLOWED[s.round].includes(result)) return false;
     s.turn.cards.push({ w: s.deck.shift(), r: result, ok: result === "ok" });
-    if (result === "foul") endTurn(s, "foul");
-    else if (!s.deck.length) endTurn(s, "empty");
+    if (!s.deck.length) endTurn(s, "empty");
     return true;
   }
 
