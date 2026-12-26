@@ -183,6 +183,10 @@
     }
   }
 
+  // Odstęp do następnego uderzenia odliczania: od sekundy na początku do 90 ms na końcu.
+  // Przy długich turach przyspieszanie zaczyna się dopiero w ostatniej minucie.
+  const beatGap = (leftMs, turnMs) => 90 + 910 * Math.min(1, leftMs / Math.min(turnMs, 60000));
+
   const total = (t) => t.scores.reduce((a, b) => a + b, 0);
 
   // Drużyny od najlepszej, z miejscami ex aequo.
@@ -196,6 +200,6 @@
   return {
     STATE_VERSION, MAX_LEN, MIN_POOL, ALLOWED,
     clean, key, shuffle, unique, addPhrases, checkEdit, available, pickPool,
-    newGame, beginRound, startTurn, current, answer, timeUp, toggleCard, confirmTurn, roundOver, next, total, ranking
+    newGame, beginRound, startTurn, current, answer, timeUp, toggleCard, confirmTurn, roundOver, next, beatGap, total, ranking
   };
 });

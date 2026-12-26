@@ -177,3 +177,17 @@ test("losowanie puli: po równo z talii, bez powtórek, najpierw nieużyte", () 
   const three = G.pickPool([a], 10, two.used);
   assert.deepEqual(sorted(three.words), sorted(one.words));
 });
+
+test("odliczanie: zaczyna wolno, stale przyspiesza i nie zależy od długości tury", () => {
+  for (const turn of [5000, 30000, 300000]) {
+    let left = turn, prev = Infinity, n = 0;
+    assert.equal(G.beatGap(turn, turn), 1000);
+    while (left > 0) {
+      const gap = G.beatGap(left, turn);
+      assert.ok(gap <= prev && gap >= 90);
+      prev = gap; left -= gap; n++;
+    }
+    assert.ok(prev < 200, "na końcu szybko");
+    assert.ok(n < 400);
+  }
+});

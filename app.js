@@ -96,17 +96,27 @@
 
   /* ---------- dźwięk, ekran ---------- */
 
-  let ctx = null;
+  let ctx = null, out = null;
   function unlockAudio() {
     if (!settings.sound) return;
     try {
       if (navigator.audioSession) navigator.audioSession.type = "playback"; // gra mimo przełącznika wyciszenia
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        out = ctx.createDynamicsCompressor(); // nakładające się dźwięki nie trzeszczą
+        out.connect(ctx.destination);
+      }
       if (ctx.state !== "running") ctx.resume().catch(() => {});
     } catch { ctx = null; }
   }
-  // Nuty: [częstotliwość, start, długość]
-  function play(notes, type, gain) {
+  // Przy pierwszym dotknięciu telefon włącza dźwięk z opóźnieniem, więc czekamy, aż będzie gotowy.
+  function whenAudio(fn) {
+    if (!ctx || !settings.sound) return;
+    if (ctx.state === "running") fn();
+    else ctx.resume().then(fn).catch(() => {});
+  }
+  // Nuty: [częstotliwość, start, długość]; cut to opcjonalny filtr przytłumiający wysokie tony.
+  function play(notes, type, gain, cut) {
     if (!ctx || !settings.sound || ctx.state !== "running") return;
     for (const [freq, at, len] of notes) {
       const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
@@ -115,7 +125,13 @@
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(gain, t + 0.01);
       g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-      o.connect(g).connect(ctx.destination);
+      if (cut) {
+        const f = ctx.createBiquadFilter();
+        f.type = "lowpass";
+        f.frequency.setValueAtTime(cut, t);
+        f.frequency.exponentialRampToValueAtTime(cut * 3, t + len);
+        o.connect(f).connect(g).connect(out);
+      } else o.connect(g).connect(out);
       o.start(t);
       o.stop(t + len + 0.02);
     }
@@ -123,8 +139,20 @@
   const sfx = {
     ok: () => play([[660, 0, 0.12], [990, 0.08, 0.18]], "triangle", 0.5),
     no: () => play([[260, 0, 0.14]], "triangle", 0.5),
-    tick: () => play([[1100, 0, 0.07]], "square", 0.2),
-    end: () => play([[220, 0, 0.35], [165, 0.3, 0.7]], "sawtooth", 0.5)
+    // Napięcie jak w teleturnieju (własna kompozycja): trzy uderzenia i długi, niepokojący akord.
+    round() {
+      play([0, 0.5, 1].flatMap((t) => [[110, t, 0.4], [164.8, t, 0.4], [220, t, 0.4]]), "sawtooth", 0.22, 500);
+      play([[116.5, 1.5, 2.2], [233.1, 1.5, 2.2], [277.2, 1.5, 2.2], [349.2, 1.5, 2.2]], "sawtooth", 0.2, 450);
+      play([[880, 1.5, 0.5], [932.3, 1.75, 0.5], [880, 2, 0.5], [932.3, 2.25, 1.2]], "sine", 0.12);
+    },
+    turn: () => play([[116.5, 0, 0.9], [233.1, 0, 0.9], [349.2, 0, 0.9], [466.2, 0.12, 0.8]], "sawtooth", 0.2, 600),
+    // Im bliżej końca (near od 0 do 1), tym wyżej i głośniej.
+    beat: (at, near) => play([[330 + 190 * near, at, 0.085]], "triangle", 0.28 + 0.25 * near),
+    gong() {
+      play([[196, 0, 3.6], [197.5, 0, 3.4]], "sine", 0.4);
+      play([[293, 0, 2.8], [415, 0, 2.3]], "sine", 0.28);
+      play([[587, 0, 1.6], [831, 0, 1], [1109, 0, 0.5]], "sine", 0.14);
+    }
   };
 
   function flash() {
@@ -400,7 +428,7 @@
 
   /* ---------- tura ---------- */
 
-  let ticker = 0, deadline = 0, lastTick = 0, lastSec = 0;
+  let ticker = 0, deadline = 0, lastTick = 0, lastSec = 0, nextBeat = 0;
   const running = () => ticker !== 0;
 
   function run() {
@@ -408,6 +436,9 @@
     deadline = Date.now() + game.turn.leftMs;
     lastTick = Date.now();
     lastSec = Math.ceil(game.turn.leftMs / 1000);
+    const fresh = game.turn.leftMs === game.times[game.round] * 1000;
+    if (fresh) sfx.turn();
+    nextBeat = game.turn.leftMs - (fresh ? 1000 : 300);
     ticker = setInterval(tick, 100);
     lockUntil = Date.now() + LOCK_MS;
     showCard();
@@ -429,6 +460,16 @@
     paint();
   }
 
+  // Uderzenia planujemy z małym wyprzedzeniem, żeby rytm był równy mimo niedokładnego zegara.
+  function beats() {
+    const left = game.turn.leftMs, turnMs = game.times[game.round] * 1000;
+    while (nextBeat > 0 && left - nextBeat < 220) {
+      const late = left - nextBeat < -150;
+      if (!late) sfx.beat(Math.max(0, left - nextBeat) / 1000, 1 - Math.min(1, nextBeat / Math.min(turnMs, 60000)));
+      nextBeat -= G.beatGap(nextBeat, turnMs);
+    }
+  }
+
   function tick() {
     const now = Date.now();
     if (now - lastTick > 2500) return pause();
@@ -437,7 +478,7 @@
     if (!game.turn.leftMs) {
       halt();
       G.timeUp(game);
-      sfx.end();
+      sfx.gong();
       flash();
       saveGame();
       return render();
@@ -446,8 +487,8 @@
     if (sec !== lastSec) {
       lastSec = sec;
       saveGame();
-      if (sec <= 5) sfx.tick();
     }
+    beats();
     paint();
   }
 
@@ -522,6 +563,7 @@
   /* ---------- akcje ---------- */
 
   const go = () => { saveGame(); render(); };
+  const roundSound = () => { if (game && game.phase === "intro") whenAudio(sfx.round); };
 
   const actions = {
     "team-add"() {
@@ -539,7 +581,7 @@
     "decks-none"() { setDecks(false); },
     own() { screen = "own"; render(); },
     setup() { screen = "setup"; render(); },
-    new() { startGame(0); go(); },
+    new() { startGame(0); go(); roundSound(); },
     begin() { G.beginRound(game); go(); },
     start() { G.startTurn(game); go(); run(); },
     ans(el) { reply(el.dataset.r); },
@@ -555,8 +597,8 @@
       $("#sum").textContent = nPoints(game.turn.cards.filter((x) => x.ok).length);
     },
     confirm() { G.confirmTurn(game); go(); },
-    next() { G.next(game); go(); },
-    rematch() { startGame(game.starter + 1); go(); },
+    next() { G.next(game); go(); roundSound(); },
+    rematch() { startGame(game.starter + 1); go(); roundSound(); },
     end() { game = null; screen = "setup"; go(); },
     async quit() {
       if (await ask("Zakończyć grę?", "Wyniki tej gry przepadną.", "Zakończ grę", "Graj dalej")) actions.end();
