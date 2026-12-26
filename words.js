@@ -1,4 +1,4 @@
-// Wbudowane talie haseł: 200 haseł w 4 kategoriach.
+// Wbudowane talie haseł. Każda ma 60, 40, 30 albo 20 haseł, bez powtórek między taliami.
 window.DECKS = [
   {
     id: "filmy",
@@ -49,6 +49,20 @@ window.DECKS = [
       "Alfred Hitchcock", "Diego Maradona", "Pelé", "Michael Jordan", "Mike Tyson",
       "Muhammad Ali", "Michael Schumacher", "Księżna Diana", "Michaił Gorbaczow", "Ronald Reagan",
       "Margaret Thatcher", "Fidel Castro", "Jurij Gagarin", "Neil Armstrong", "Matka Teresa"
+    ]
+  },
+  {
+    id: "wyszukiwani",
+    name: "Najczęściej wyszukiwani",
+    words: [
+      "Henryk Sienkiewicz", "Tadeusz Kościuszko", "Jan Kochanowski", "Juliusz Słowacki", "Kazimierz Wielki",
+      "Władysław Jagiełło", "Królowa Jadwiga", "Bolesław Chrobry", "Stanisław August Poniatowski", "Roman Polański",
+      "Lech Kaczyński", "Mateusz Morawiecki", "Karol Nawrocki", "Rafał Trzaskowski", "Szymon Hołownia",
+      "Janusz Korwin-Mikke", "Julia Wieniawa", "Anna Przybylska", "Sanah", "Remigiusz Mróz",
+      "Karol III", "Pablo Escobar", "Joe Biden", "Jezus Chrystus", "Sulejman Wspaniały",
+      "Cesarzowa Sisi", "Benedykt XVI", "Ariana Grande", "Selena Gomez", "Jennifer Aniston",
+      "William Szekspir", "Tom Hanks", "Robin Williams", "Mariah Carey", "Ludwig van Beethoven",
+      "Wolfgang Amadeus Mozart", "Marco Polo", "Mojżesz", "Karol Marks", "J.R.R. Tolkien"
     ]
   },
   {
