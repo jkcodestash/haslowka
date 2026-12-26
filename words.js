@@ -147,12 +147,12 @@ window.DECKS = [
     words: [
       "Tomasz Gollob", "Bartosz Zmarzlik", "Jerzy Janowicz", "Hubert Hurkacz", "Piotr Żyła",
       "Dawid Kubacki", "Wilfredo León", "Bartosz Kurek", "Rafał Majka", "Michał Kwiatkowski",
-      "Krzysztof Hołowczyc", "Mamed Chalidow", "Tomasz Adamek", "Arkadiusz Milik", "Zbigniew Bródka",
+      "Krzysztof Hołowczyc", "Mamed Chalidow", "Tomasz Adamek", "Arkadiusz Milik", "Marcin Najman",
       "Maja Włoszczowska", "Novak Djoković", "Andre Agassi", "Maria Szarapowa", "Steffi Graf",
-      "Martina Navrátilová", "Michael Phelps", "Carl Lewis", "Simone Biles", "LeBron James",
+      "Hulk Hogan", "Michael Phelps", "Carl Lewis", "Artur Boruc", "LeBron James",
       "Shaquille O'Neal", "Kobe Bryant", "Lewis Hamilton", "Ayrton Senna", "Lance Armstrong",
-      "Wayne Gretzky", "Kylian Mbappé", "Thierry Henry", "Ronaldo Nazário", "Johan Cruyff",
-      "Gianluigi Buffon", "Erling Haaland", "Witalij Kliczko", "Ołeksandr Usyk", "Marit Bjørgen"
+      "Wayne Gretzky", "Kylian Mbappé", "Thierry Henry", "Ronaldo Nazário", "José Mourinho",
+      "Gianluigi Buffon", "Erling Haaland", "Witalij Kliczko", "Ołeksandr Usyk", "Floyd Mayweather"
     ]
   },
   {
@@ -160,13 +160,9 @@ window.DECKS = [
     name: "Naukowcy i wynalazcy",
     words: [
       "Isaac Newton", "Nikola Tesla", "Karol Darwin", "Thomas Edison", "Stephen Hawking",
-      "Archimedes", "Pitagoras", "Arystoteles", "Euklides", "Alfred Nobel",
-      "Ludwik Pasteur", "Alexander Fleming", "Alexander Graham Bell", "Guglielmo Marconi", "Bracia Wright",
-      "Bracia Lumière", "Johannes Gutenberg", "James Watt", "Zygmunt Freud", "Iwan Pawłow",
-      "Enrico Fermi", "Werner Heisenberg", "Erwin Schrödinger", "Niels Bohr", "Max Planck",
-      "Dmitrij Mendelejew", "Grzegorz Mendel", "Wilhelm Röntgen", "Alan Turing", "Ada Lovelace",
-      "Bill Gates", "Henry Ford", "Rudolf Diesel", "Ignacy Łukasiewicz", "Jan Heweliusz",
-      "Marian Rejewski", "Stefan Banach", "Zbigniew Religa", "Aleksander Wolszczan", "Kazimierz Funk"
+      "Archimedes", "Pitagoras", "Arystoteles", "Alfred Nobel", "Ludwik Pasteur",
+      "Alexander Fleming", "Alexander Graham Bell", "Bracia Wright", "Johannes Gutenberg", "Zygmunt Freud",
+      "Iwan Pawłow", "Alan Turing", "Bill Gates", "Henry Ford", "Zbigniew Religa"
     ]
   },
   {
@@ -187,14 +183,10 @@ window.DECKS = [
     id: "sztuka",
     name: "Malarze i artyści",
     words: [
-      "Jan Matejko", "Stanisław Wyspiański", "Józef Chełmoński", "Jacek Malczewski", "Wojciech Kossak",
-      "Witkacy", "Zdzisław Beksiński", "Tamara Łempicka", "Olga Boznańska", "Magdalena Abakanowicz",
-      "Nikifor", "Jerzy Duda-Gracz", "Wojciech Siudmak", "Wilhelm Sasnal", "Edward Dwurnik",
-      "Andrzej Mleczko", "Wit Stwosz", "Henryk Siemiradzki", "Pablo Picasso", "Vincent van Gogh",
-      "Salvador Dalí", "Claude Monet", "Frida Kahlo", "Michał Anioł", "Rembrandt",
-      "Andy Warhol", "Banksy", "Gustav Klimt", "Edvard Munch", "Rafael Santi",
-      "Sandro Botticelli", "Caravaggio", "Johannes Vermeer", "Paul Gauguin", "Henri Matisse",
-      "Auguste Rodin", "Hieronim Bosch", "Peter Paul Rubens", "Antoni Gaudí", "Francisco Goya"
+      "Jan Matejko", "Stanisław Wyspiański", "Witkacy", "Zdzisław Beksiński", "Tamara Łempicka",
+      "Andrzej Mleczko", "Pablo Picasso", "Vincent van Gogh", "Salvador Dalí", "Claude Monet",
+      "Frida Kahlo", "Michał Anioł", "Rembrandt", "Andy Warhol", "Banksy",
+      "Gustav Klimt", "Edvard Munch", "Sandro Botticelli", "Antoni Gaudí", "Caravaggio"
     ]
   },
   {
@@ -226,7 +218,7 @@ window.DECKS = [
     name: "Bohaterowie lektur",
     words: [
       "Zagłoba", "Stanisław Wokulski", "Izabela Łęcka", "Ignacy Rzecki", "Balladyna",
-      "Kordian", "Konrad Wallenrod", "Andrzej Kmicic", "Michał Wołodyjowski", "Longinus Podbipięta",
+      "Kordian", "Konrad Wallenrod", "Andrzej Kmicic", "Michał Wołodyjowski", "Pippi Pończoszanka",
       "Jan Skrzetuski", "Bohun", "Zbyszko z Bogdańca", "Jurand ze Spychowa", "Danuśka",
       "Staś Tarkowski", "Nel", "Kali", "Janko Muzykant", "Jacek Soplica",
       "Telimena", "Cześnik Raptusiewicz", "Papkin", "Maciej Boryna", "Jagna",
