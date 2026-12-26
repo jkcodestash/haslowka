@@ -146,8 +146,6 @@
       play([[880, 1.5, 0.5], [932.3, 1.75, 0.5], [880, 2, 0.5], [932.3, 2.25, 1.2]], "sine", 0.12);
     },
     turn: () => play([[116.5, 0, 0.9], [233.1, 0, 0.9], [349.2, 0, 0.9], [466.2, 0.12, 0.8]], "sawtooth", 0.2, 600),
-    // Im bliżej końca (near od 0 do 1), tym wyżej i głośniej.
-    beat: (at, near) => play([[330 + 190 * near, at, 0.085]], "triangle", 0.28 + 0.25 * near),
     gong() {
       play([[196, 0, 3.6], [197.5, 0, 3.4]], "sine", 0.4);
       play([[293, 0, 2.8], [415, 0, 2.3]], "sine", 0.28);
@@ -428,7 +426,7 @@
 
   /* ---------- tura ---------- */
 
-  let ticker = 0, deadline = 0, lastTick = 0, lastSec = 0, nextBeat = 0;
+  let ticker = 0, deadline = 0, lastTick = 0, lastSec = 0;
   const running = () => ticker !== 0;
 
   function run() {
@@ -436,9 +434,7 @@
     deadline = Date.now() + game.turn.leftMs;
     lastTick = Date.now();
     lastSec = Math.ceil(game.turn.leftMs / 1000);
-    const fresh = game.turn.leftMs === game.times[game.round] * 1000;
-    if (fresh) sfx.turn();
-    nextBeat = game.turn.leftMs - (fresh ? 1000 : 300);
+    if (game.turn.leftMs === game.times[game.round] * 1000) sfx.turn();
     ticker = setInterval(tick, 100);
     lockUntil = Date.now() + LOCK_MS;
     showCard();
@@ -460,16 +456,6 @@
     paint();
   }
 
-  // Uderzenia planujemy z małym wyprzedzeniem, żeby rytm był równy mimo niedokładnego zegara.
-  function beats() {
-    const left = game.turn.leftMs, turnMs = game.times[game.round] * 1000;
-    while (nextBeat > 0 && left - nextBeat < 220) {
-      const late = left - nextBeat < -150;
-      if (!late) sfx.beat(Math.max(0, left - nextBeat) / 1000, 1 - Math.min(1, nextBeat / Math.min(turnMs, 60000)));
-      nextBeat -= G.beatGap(nextBeat, turnMs);
-    }
-  }
-
   function tick() {
     const now = Date.now();
     if (now - lastTick > 2500) return pause();
@@ -488,7 +474,6 @@
       lastSec = sec;
       saveGame();
     }
-    beats();
     paint();
   }
 
