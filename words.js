@@ -1,4 +1,10 @@
 // Wbudowane talie haseł. Każda ma 60, 40, 30 albo 20 haseł, bez powtórek między taliami.
+// Hasła pomijane po włączeniu „Gra z dziećmi”. Pisownia musi być taka sama jak w taliach.
+window.NOT_FOR_KIDS = [
+  "Jeffrey Dahmer", "Ted Bundy", "Charles Manson", "Jeffrey Epstein", "Josef Mengele",
+  "Adolf Eichmann", "Kuba Rozpruwacz", "Osama bin Laden", "Pablo Escobar", "Nikodem „Nikoś” Skotarczak"
+];
+
 window.DECKS = [
   {
     id: "filmy",

@@ -2,8 +2,9 @@
   "use strict";
   const G = window.Game;
   const DECKS = window.DECKS || [];
+  const NOT_FOR_KIDS = new Set(window.NOT_FOR_KIDS || []);
   const OWN = "wlasne";
-  const DEFAULTS = { teams: ["", ""], times: [30, 30, 30], count: 40, off: [], sound: true };
+  const DEFAULTS = { teams: ["", ""], times: [30, 30, 30], count: 40, off: [], kids: false, sound: true };
   const TIME = { min: 5, max: 300, step: 5 };
   const MAX_TEAMS = 8;
   const LOCK_MS = 450;
@@ -77,6 +78,7 @@
     const ids = DECKS.map((d) => d.id).concat(OWN);
     s.off = (Array.isArray(raw.off) ? raw.off : []).filter((id) => ids.includes(id));
     if (DECKS.every((d) => s.off.includes(d.id)) && (s.off.includes(OWN) || !own.length)) s.off = [];
+    s.kids = raw.kids === true;
     s.sound = raw.sound !== false;
     return s;
   }
@@ -91,7 +93,8 @@
 
   const saveSettings = () => store.set("settings", settings);
   const saveGame = () => (game ? store.set("game", game) : store.del("game"));
-  const allDecks = () => DECKS.concat({ id: OWN, name: "Moje hasła", words: own });
+  const forKids = (words) => (settings.kids ? words.filter((w) => !NOT_FOR_KIDS.has(w)) : words);
+  const allDecks = () => DECKS.map((d) => ({ ...d, words: forKids(d.words) })).concat({ id: OWN, name: "Moje hasła", words: own });
   const chosenDecks = () => allDecks().filter((d) => d.words.length && !settings.off.includes(d.id));
 
   /* ---------- dźwięk, ekran ---------- */
@@ -230,6 +233,7 @@
           ${ROUNDS.map((r, i) => `<div class="row"><span><b>Runda ${i + 1}</b><br>${r.title}</span>${stepper("t" + i, settings.times[i], "s", "Czas w rundzie " + (i + 1))}</div>`).join("")}
         </section>
         <section><h2>Hasła</h2>
+          <label class="row"><span><b>Gra z dziećmi</b><br>Bez morderców, terrorystów i gangsterów</span><input type="checkbox" data-kids ${settings.kids ? "checked" : ""}></label>
           <div class="bulk"><button type="button" class="link" data-act="decks-all">Zaznacz wszystkie</button><button type="button" class="link" data-act="decks-none">Odznacz wszystkie</button></div>
           <ul class="decks">${allDecks().map((d) => `<li><label class="${d.words.length ? "" : "off"}">
             <input type="checkbox" data-deck="${esc(d.id)}" ${d.words.length && !settings.off.includes(d.id) ? "checked" : ""} ${d.words.length ? "" : "disabled"}>
@@ -654,6 +658,10 @@
     } else if (t.dataset.deck) {
       settings.off = settings.off.filter((x) => x !== t.dataset.deck);
       if (!t.checked) settings.off.push(t.dataset.deck);
+      saveSettings(); updatePool();
+    } else if ("kids" in t.dataset) {
+      settings.kids = t.checked;
+      app.querySelectorAll(".decks b").forEach((b, i) => { b.textContent = allDecks()[i].words.length; });
       saveSettings(); updatePool();
     } else if (t.dataset.sound !== undefined) {
       settings.sound = t.checked;

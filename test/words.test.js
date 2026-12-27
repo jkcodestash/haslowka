@@ -19,3 +19,9 @@ test("żadne hasło się nie powtarza", () => {
     seen.set(k, d.name);
   }
 });
+
+test("każde hasło pomijane w grze z dziećmi jest w którejś talii", () => {
+  const all = new Set(window.DECKS.flatMap((d) => d.words));
+  assert.ok(window.NOT_FOR_KIDS.length > 0);
+  for (const w of window.NOT_FOR_KIDS) assert.ok(all.has(w), w);
+});
