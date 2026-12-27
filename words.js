@@ -198,6 +198,34 @@ window.DECKS = [
     ]
   },
   {
+    id: "lata80a",
+    name: "Wspomnienia lat 80. – 1",
+    words: [
+      "Pszczółka Maja", "Smerfy", "Gumisie", "Rumcajs", "Zaczarowany ołówek",
+      "Teleranek", "Tytus, Romek i A'Tomek", "Niewolnica Isaura", "MacGyver", "Alf",
+      "Dynastia", "Czterdziestolatek", "Alternatywy 4", "Porucznik Borewicz", "Powrót do przyszłości",
+      "Lady Pank", "Papa Dance", "Sandra", "Limahl", "Majka Jeżowska",
+      "Guma Donald", "Guma Turbo", "Oranżada w woreczku", "Vibovit", "Saturator",
+      "Kartki na mięso", "Pewex", "Meblościanka", "Pralka Frania", "Commodore 64",
+      "Rosyjskie jajko", "Kostka Rubika", "Trzepak", "Gra w gumę", "Rower Wigry 3",
+      "Klucz na szyi", "Maluch", "Relaksy", "Telefon na żetony", "Płyn Lugola"
+    ]
+  },
+  {
+    id: "lata80b",
+    name: "Wspomnienia lat 80. – 2",
+    words: [
+      "Miś Colargol", "Pomysłowy Dobromir", "Krecik", "Muminki", "Kulfon",
+      "Kajko i Kokosz", "Drużyna A", "Beverly Hills 90210", "Słoneczny patrol", "E.T.",
+      "Pogromcy duchów", "Rambo", "Krokodyl Dundee", "Perfect", "Maanam",
+      "Modern Talking", "Sabrina", "Roxette", "New Kids on the Block", "Marek Niedźwiecki",
+      "Jerzy Owsiak", "Prince Polo", "Wyrób czekoladopodobny", "Syfon", "Bar mleczny",
+      "Papier toaletowy na sznurku", "Ocet na półkach", "Walkman", "Kaseta VHS", "Atari",
+      "Paprotka na telewizorze", "Gra w kapsle", "Resoraki", "Fartuszek szkolny", "Złote myśli",
+      "Syrenka", "Trabant", "Polonez", "Milicja", "Pochód pierwszomajowy"
+    ]
+  },
+  {
     id: "lata9000",
     name: "Lata 90. i 2000.",
     words: [
