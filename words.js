@@ -66,6 +66,104 @@ window.DECKS = [
     ]
   },
   {
+    id: "google1",
+    name: "Google świat 1",
+    words: [
+      "Dolly Parton", "Sydney Sweeney", "Zendaya", "Anne Hathaway", "Olivia Rodrigo",
+      "Timothée Chalamet", "Travis Kelce", "Jenna Ortega", "P!nk", "Ana de Armas",
+      "Clint Eastwood", "Drake", "Jennifer Lawrence", "Megan Fox", "Patrick Mahomes",
+      "Ben Affleck", "Dua Lipa", "Cillian Murphy", "John Travolta", "Paul McCartney",
+      "Al Pacino", "Bruce Springsteen", "Elizabeth Taylor", "Kendrick Lamar", "Prince",
+      "Robert De Niro", "Bob Dylan", "Jeff Bezos", "Joe Rogan", "Justin Timberlake",
+      "Post Malone", "Stephen King", "Amelia Earhart", "Daniel Craig", "Frank Sinatra",
+      "Kamala Harris", "Kate Middleton", "Kate Winslet", "Malcolm X", "Książę Harry"
+    ]
+  },
+  {
+    id: "google2",
+    name: "Google świat 2",
+    words: [
+      "Quentin Tarantino", "Rosa Parks", "Simone Biles", "Thomas Jefferson", "Virat Kohli",
+      "Anna Frank", "Hillary Clinton", "Marlon Brando", "Osama bin Laden", "Shania Twain",
+      "Stevie Wonder", "Benjamin Franklin", "Edgar Allan Poe", "Pocahontas", "Rumi",
+      "Theodore Roosevelt", "George W. Bush", "James Cook", "James Dean", "J.K. Rowling",
+      "Marvin Gaye", "Oscar Wilde", "Stan Lee", "Stanley Kubrick", "Walt Disney",
+      "Yoko Ono", "Anna Boleyn", "Coco Chanel", "Grace Kelly", "Homer (poeta)",
+      "Jane Austen", "Louis Armstrong", "Maria Magdalena", "Xi Jinping", "Agatha Christie",
+      "Ernest Hemingway", "Frank Lloyd Wright", "George Orwell", "Janis Joplin", "John Locke"
+    ]
+  },
+  {
+    id: "google3",
+    name: "Google świat 3",
+    words: [
+      "Mark Twain", "Bono", "Carl Gustav Jung", "Charles Dickens", "Konfucjusz",
+      "Henry Kissinger", "Malala Yousafzai", "Pol Pot", "Shah Rukh Khan", "Król Salomon",
+      "Cyceron", "Howard Hughes", "Maria Stuart", "Mahomet", "Wolter",
+      "Amitabh Bachchan", "Dalajlama", "Franz Kafka", "Hernán Cortés", "Jakub (biblijny)",
+      "Nefertiti", "The Notorious B.I.G.", "Olivia Newton-John", "Rafael Santi", "Tomasz z Akwinu",
+      "Prorok Eliasz", "Francis Bacon", "Friedrich Nietzsche", "F. Scott Fitzgerald", "Lew Trocki",
+      "Martin Van Buren", "Siedzący Byk", "Thomas Hobbes", "Twiggy", "Wilhelm Zdobywca",
+      "William Wallace", "Albert Camus", "Aleksander Dumas", "Arcyksiążę Franciszek Ferdynand", "Oktawian August"
+    ]
+  },
+  {
+    id: "google4",
+    name: "Google świat 4",
+    words: [
+      "Diogenes", "Donatello", "Euklides", "Hans Christian Andersen", "Immanuel Kant",
+      "Josef Mengele", "Lord Byron", "Piotr Wielki", "Święty Piotr", "Sun Tzu",
+      "Wiktor Hugo", "Adolf Eichmann", "Aśoka", "El Greco", "Hadrian",
+      "Henri Matisse", "Jan Kalwin", "Niccolò Machiavelli", "Otto von Bismarck", "Kartezjusz",
+      "Święty Józef", "Wergiliusz", "Dante Alighieri", "Édith Piaf", "Erazm z Rotterdamu",
+      "Johann Sebastian Bach", "Lew Tołstoj", "Marek Antoniusz", "Nikita Chruszczow", "Saladyn",
+      "Simone de Beauvoir", "James Watt", "Judasz Iskariota", "Święty Jerzy", "Wassily Kandinsky",
+      "Edgar Degas", "Kim Dzong Il", "Paul Gauguin", "Jaser Arafat", "Franz Liszt"
+    ]
+  },
+  {
+    id: "wikiswiat1",
+    name: "Wikipedia świat 1",
+    words: [
+      "Lil Wayne", "Ted Bundy", "Mila Kunis", "Tom Brady", "Jay-Z",
+      "Nicki Minaj", "Ryan Reynolds", "John Cena", "Heath Ledger", "Mark Wahlberg",
+      "Demi Lovato", "Tom Hardy", "Lali Espósito", "The Undertaker", "Kristen Stewart",
+      "Natalie Portman", "Budda (Siddhartha)", "Maryja", "Elżbieta I", "Platon",
+      "Jimmy Carter", "Fiodor Dostojewski", "Adam Smith", "Ferdynand Magellan", "Akbar",
+      "Awicenna", "Gottfried Wilhelm Leibniz", "Laozi", "Indira Gandhi", "Carl Friedrich Gauss",
+      "Święty Paweł", "Jean-Jacques Rousseau", "Mustafa Kemal Atatürk", "Kubilaj-chan", "Vasco da Gama",
+      "Blaise Pascal", "Antonio Vivaldi", "Qin Shi Huang", "Johann Wolfgang von Goethe", "Timur Chromy"
+    ]
+  },
+  {
+    id: "wikiswiat2",
+    name: "Wikipedia świat 2",
+    words: [
+      "Franciszek Józef I", "Baruch Spinoza", "Al-Chuwarizmi", "Ludwik XVI", "Andrew Jackson",
+      "Augustyn z Hippony", "Hipokrates", "Karol Linneusz", "Herodot", "Abraham (biblijny)",
+      "Karol I Stuart", "Fibonacci", "Albrecht Dürer", "Piotr Czajkowski", "James Joyce",
+      "Sofokles", "Giuseppe Verdi", "Johannes Kepler", "Jan Chrzciciel", "Tales z Miletu",
+      "Konstantyn Wielki", "Juliusz Verne", "Richard Wagner", "Mikołaj II", "Molier",
+      "Franz Schubert", "Franciszek z Asyżu", "Steven Spielberg", "Miguel de Cervantes", "Marek Aureliusz",
+      "Maximilien Robespierre", "Kuba Rozpruwacz", "Nostradamus", "Ramzes II", "Amerigo Vespucci",
+      "Kaligula", "Antoine de Saint-Exupéry", "Gabriel García Márquez", "Alain Delon", "Martin Scorsese"
+    ]
+  },
+  {
+    id: "wikipolska",
+    name: "Wikipedia Polska",
+    words: [
+      "Księżniczka Małgorzata", "Książę Filip", "Jerzy VI", "Grzegorz Braun", "Witold Pilecki",
+      "Nikodem „Nikoś” Skotarczak", "Krzysztof Bosak", "Sławomir Mentzen", "Melania Trump", "Jeffrey Epstein",
+      "Leon XIV", "Radosław Sikorski", "Jeffrey Dahmer", "Chada", "Edward VIII",
+      "Franciszek Pieczka", "Stepan Bandera", "Królowa Matka Elżbieta", "Beata Szydło", "Grzegorz Krychowiak",
+      "Książę William", "Zbigniew Ziobro", "Antoni Macierewicz", "Władysław Kosiniak-Kamysz", "Viki Gabor",
+      "Paweł Adamowicz", "Charles Manson", "Jan Kulczyk", "Andrzej Grabowski", "Wisława Szymborska",
+      "Ragnar Lodbrok", "Dorota Szelągowska", "Przemysław Czarnek", "Anna Mucha", "Cleo",
+      "Patryk Vega", "Mata", "Barbara Nowacka", "Aleksander Milwiw-Baron", "Andrea Bocelli"
+    ]
+  },
+  {
     id: "prl",
     name: "Ludzie PRL-u",
     words: [
