@@ -310,6 +310,20 @@ window.DECKS = [
     ]
   },
   {
+    id: "memy",
+    name: "Polskie memy",
+    words: [
+      "Nosacz Sundajski", "Janusz i Grażyna", "Seba i Karyna", "Madka z bombelkiem", "Chytra baba z Radomia",
+      "Fanatyk wędkarstwa", "Paweł Jumper", "Hardkorowy Koksu", "Ksiądz Natanek", "Testoviron",
+      "Klocuch", "Kołcz Majk", "Gracjan Roztocki", "Grażyna Żarko", "Bober",
+      "Karol Strasburger", "Krzysztof Rutkowski", "Jola Rutowicz", "Trybson", "Janusz Tracz",
+      "Marian Paździoch", "Krzysztof Jarzyna ze Szczecina", "Ojciec Mateusz", "Mały Głód", "Serce i Rozum",
+      "San Escobar", "Ostry cień mgły", "Yes, yes, yes!", "Sorry, taki mamy klimat", "Ryszard Petru",
+      "Tadeusz Rydzyk", "Ale urwał!", "Jestem hardkorem", "Co ja pacze", "Mięsny jeż",
+      "Poka sowę", "Będę grał w grę", "Laguna", "Coo? Proszę", "2137"
+    ]
+  },
+  {
     id: "sztuka",
     name: "Malarze i artyści",
     words: [
