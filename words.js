@@ -298,6 +298,18 @@ window.DECKS = [
     ]
   },
   {
+    id: "mlodziez",
+    name: "Młodzieżowa",
+    words: [
+      "Świnka Peppa", "Tata Świnka", "Kicia Kocia", "Szczerbatek", "Judy Hops",
+      "Vaiana", "Bambi", "Oki", "Kinny Zimmer", "Young Leosia",
+      "Sobel", "White 2115", "francis", "Fukaj", "Bedoes",
+      "Skolim", "Wojan", "Skibidi Toilet", "Tung Tung Tung Sahur", "Tralalero Tralala",
+      "Ballerina Cappuccina", "Bombardiro Crocodilo", "Cappuccino Assassino", "Labubu", "Kukiriniarz",
+      "Brokuł (fryzura)", "Six seven (67)", "Freddy Fazbear", "Wednesday Addams", "Baby Yoda"
+    ]
+  },
+  {
     id: "sztuka",
     name: "Malarze i artyści",
     words: [
@@ -355,7 +367,7 @@ window.DECKS = [
       "Pingwin", "Frodo Baggins", "Bilbo Baggins", "Aragorn", "Legolas",
       "Sauron", "Harry Potter", "Ron Weasley", "Albus Dumbledore", "Severus Snape",
       "Rubeus Hagrid", "Zgredek", "Luke Skywalker", "Księżniczka Leia", "Han Solo",
-      "Chewbacca", "R2-D2", "Obi-Wan Kenobi", "Grogu", "Bella Swan",
+      "Chewbacca", "R2-D2", "Obi-Wan Kenobi", "Mandalorianin", "Bella Swan",
       "Edward Cullen", "Jacob Black", "Katniss Everdeen", "Peeta Mellark", "Paul Atryda"
     ]
   },
